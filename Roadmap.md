@@ -1,4 +1,3 @@
-#[Table of Contents]
 - [Introduction](#introduction)
   - [Versioning](#versioning)
     - [A single version number for the complete classifier](#a-single-version-number-for-the-complete-classifier)
