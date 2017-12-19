@@ -9,7 +9,8 @@
   - [Sequence sources](#sequence-sources)
   - [Sequence labelling](#sequence-labelling)
 - [Validation](#validation)
-
+  - [Additional columns: taxon IDs](#additional-columns-taxon-ids)
+  - [Additional columns: sequence](#additional-columns-sequence)
 
 # Introduction
 
@@ -126,7 +127,7 @@ The final choice of taxon ID for each row will be provided in a new `db_taxonID`
 
 ## Additional columns: sequence
 
-When a sequence is provided from a source, it is possible that:
+We need sequence information for the database. When a sequence is provided from a source, it is possible that:
 
 1. only the ITS1 region is provided (**continue**)
 2. not all the ITS1 region is provided (**error**)
@@ -141,3 +142,13 @@ If a sequence is in (4), then we can either raise an error and force the user to
 
 In all cases, passing sequences will be placed in the `sequence` column.
 
+
+# `diff` for database input
+
+If the user needs to edit a tabular file to accommodate/offset warnings or errors, then there would normally be no reproducible record of those changes.
+
+We can provide a `--diff` argument that takes two filenames, and runs a local diff on the two tables to identify what has changed between them, and writes that out to a logfile, so the entire process is documented, e.g.:
+
+```
+pycits validate --diff1 mytable.tab --diff2 mytable_changed.tab -l mytable_diff.log
+```
