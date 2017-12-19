@@ -1,27 +1,27 @@
 - [Introduction](#introduction)
-  - [Versioning](#versioning)
-    - [A single version number for the complete classifier](#a-single-version-number-for-the-complete-classifier)
-    - [Semantic versioning](#semantic-versioning)
-    - [Version definition](#version-definition)
-  - [Database creation](#database-creation)
-    - [Overview](#overview)
-  - [Data entry/input](#data-entryinput)
-    - [Sequence sources](#sequence-sources)
-    - [Sequence labelling](#sequence-labelling)
-  - [Validation](#validation)
+- [Versioning](#versioning)
+  - [A single version number for the complete classifier](#a-single-version-number-for-the-complete-classifier)
+  - [Semantic versioning](#semantic-versioning)
+  - [Version definition](#version-definition)
+- [Database creation](#database-creation)
+  - [Overview](#overview)
+- [Data entry/input](#data-entryinput)
+  - [Sequence sources](#sequence-sources)
+  - [Sequence labelling](#sequence-labelling)
+- [Validation](#validation)
 
 
 # Introduction
 
 Plans and guidelines for the project will be provided on this page
 
-## Versioning
+# Versioning
 
-### A single version number for the complete classifier
+## A single version number for the complete classifier
 
 We are designing a single tool for classification that comprises a reference database and the software to assign species identities to sequenced reads, on the basis of that database. The classification task is dependent on (and is affected by changes to) both the database and the software, so versioning will be applied collectively to both the database and the software.
 
-### Semantic versioning
+## Semantic versioning
 
 We will use Semantic Versioning 2.0.0, as defined at <https://semver.org/> for versioning this package/database.
 
@@ -34,13 +34,13 @@ We will follow semantic versioning guidelines for when to bump/update version nu
 * Minor version Y (x.Y.z | x > 0) MUST be incremented if new, backwards compatible functionality is introduced to the public API. It MUST be incremented if any public API functionality is marked as deprecated. It MAY be incremented if substantial new functionality or improvements are introduced within the private code. It MAY include patch level changes. Patch version MUST be reset to 0 when minor version is incremented.
 * Major version X (X.y.z | X > 0) MUST be incremented if any backwards incompatible changes are introduced to the public API. It MAY include minor and patch level changes. Patch and minor version MUST be reset to 0 when major version is incremented.
 
-### Version definition
+## Version definition
 
 The version number will be maintained in the Python package's `__init__.py` file. This single version number will apply to both the database and the package.
 
-## Database creation
+# Database creation
 
-### Overview
+## Overview
 
 1. The user defines a set of sequences for incorporation into the database (e.g. GenBank accessions, locally-produced sequences) in a standardised tabular format (e.g. Excel spreadsheet). 
 2. The table is *validated* to ensure correctness (can the sequences be acquired, do the species have a Clade assignment, is there an ITS1 sequence in the input sequence, etc.) and a new table generated from which am SQLite database in appropriate form can be produced, along with warning/error output to inform the user that input data needs attention or cannot be processed.
@@ -53,7 +53,7 @@ $ pycits validate -i mytable.xlsx --tree clades.nwk -o mytable.tab -l mytable_va
 $ pycits build_db -o mytable.tab -l mytable_build.log -o mytable.sqlite
 ```
 
-## Data entry/input
+# Data entry/input
 
 This will be managed in part by people who are not familiar with plain text table entry, so we will accommodate creation of tabular data in Excel.
 
@@ -62,7 +62,7 @@ This will be managed in part by people who are not familiar with plain text tabl
 
 We have to define what columns of data are required, and what are acceptable values for each column.
 
-### Sequence sources
+## Sequence sources
 
 We need to allow at least two sources of valid sequences:
 
@@ -95,7 +95,7 @@ One route to processing this data could be (pseudocode):
 
 where a local sequence dictionary is produced for each distinct local file in the input table, so that it need only be loaded into memory once, and can be addressed by sequence ID key.
 
-### Sequence labelling
+## Sequence labelling
 
 We expect each sequence to be unambiguously associated with an indicator of taxonomic identity. This may be a species/subspecies genus name, but is better as an NCBI taxonomy accession. We may need to provide interconversion between common name and taxonomic ID.
 
@@ -104,7 +104,7 @@ We do not expect all classifications in remote databases to be entirely correct 
 The `taxon` column should be able to take a string (which we will convert to NCBI taxon ID) or an NCBI taxon ID. String comparisons may be ambiguous, so we will prefer taxon IDs.
 
 
-## Validation
+# Validation
 
 When we validate the input data described above, we wish to check the following and raise errors/warnings as appropriate. Errors should cause validation to fail, and warnings are to draw the user's attention to something that might need to be changed, or is inconsistent, but that does not imply the database cannot be built with that sequence.
 
