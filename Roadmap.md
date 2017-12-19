@@ -11,6 +11,9 @@
 - [Validation](#validation)
   - [Additional columns: taxon IDs](#additional-columns-taxon-ids)
   - [Additional columns: sequence](#additional-columns-sequence)
+  - [Additional columns: clades](#additional-columns-clades)
+- [`diff` for database input](#diff-for-database-input)
+- [Building the database](#building-the-database)
 
 # Introduction
 
@@ -142,6 +145,12 @@ If a sequence is in (4), then we can either raise an error and force the user to
 
 In all cases, passing sequences will be placed in the `sequence` column.
 
+## Additional columns: clades
+
+We may wish to use the clade/subclade nomenclature popular in the literature. To do this, we can use an appropriate treefile (e.g. Newick) either obtained from the relevant MS or constructed locally, annotated with clade/subclade labels at the appropriate internal nodes, and NCBI taxon IDs at the appropriate leaf nodes. Construction of such a tree might require a new script/subcommand (e.g. `pycits label_tree`).
+
+The tree file can be provided with the `pycits validate` command and a `-t` option (for example), and the preferred taxon ID used to identify the clade/subclade of the relevant sequence.
+
 
 # `diff` for database input
 
@@ -152,3 +161,7 @@ We can provide a `--diff` argument that takes two filenames, and runs a local di
 ```
 pycits validate --diff1 mytable.tab --diff2 mytable_changed.tab -l mytable_diff.log
 ```
+
+# Building the database
+
+This should require a validated tabular input identifying the sequences and their classifications, and produce an SQLite output file.
