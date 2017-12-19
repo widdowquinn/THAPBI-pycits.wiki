@@ -1,6 +1,16 @@
-:toc: macro
-:toc-title:
-:toclevels: 9
+#[Table of Contents]
+- [Introduction](#introduction)
+  - [Versioning](#versioning)
+    - [A single version number for the complete classifier](#a-single-version-number-for-the-complete-classifier)
+    - [Semantic versioning](#semantic-versioning)
+    - [Version definition](#version-definition)
+  - [Database creation](#database-creation)
+    - [Overview](#overview)
+  - [Data entry/input](#data-entryinput)
+    - [Sequence sources](#sequence-sources)
+    - [Sequence labelling](#sequence-labelling)
+  - [Validation](#validation)
+
 
 # Introduction
 
