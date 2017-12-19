@@ -1,3 +1,7 @@
+:toc: macro
+:toc-title:
+:toclevels: 9
+
 # Introduction
 
 Plans and guidelines for the project will be provided on this page
