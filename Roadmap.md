@@ -10,7 +10,7 @@ We are designing a single tool for classification that comprises a reference dat
 
 ### Semantic versioning
 
-We will use Semantic Versioning 2.0.0, as defined at <https://semver.org/> for versioning this software/database.
+We will use Semantic Versioning 2.0.0, as defined at <https://semver.org/> for versioning this package/database.
 
 We will follow semantic versioning guidelines for when to bump/update version numbers and text. Key points are reproduced below:
 
@@ -23,4 +23,4 @@ We will follow semantic versioning guidelines for when to bump/update version nu
 
 ### Version definition
 
-The version number will be maintained in the Python package's `__init__.py` file. This will apply to both the database and the software.
+The version number will be maintained in the Python package's `__init__.py` file. This single version number will apply to both the database and the package.
