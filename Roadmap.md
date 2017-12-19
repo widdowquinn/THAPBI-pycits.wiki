@@ -111,4 +111,33 @@ When we validate the input data described above, we wish to check the following 
 * Is the accession available in the named source (**error** if it is not available)
 * Does the sequence associated with the accession have a recognisable ITS1 region (**error** if it does not)
 * Is the local sequence label/taxonomic ID consistent with the label available from the source? (**warning** if it is not)
+* Can the taxonomic ID be obtained from the input `taxon` (**error** if it cannot)
 * Can the taxonomic ID be assigned a clade according to the associated tree file? (**warning** if it cannot)
+
+## Additional columns: taxon IDs
+
+When the input data is defined, we expect that a `taxon` column is provided. We want to convert this where possible/necessary to an NCBI taxon ID - this will generate a new column called `local_taxonID` (we do not overwrite the input data).
+
+It is possible that there is a difference between the locally-defined `taxon` and that for a remote source. The remote source's taxon ID will be obtained and placed in a column identified as `remote_taxonID`.
+
+This will permit choices to be made when validating/constructing the database. If only one of the remote/local taxon IDs exists, this will be used for the database entry. If both exist, we will prefer the remote taxon ID by default, but this can be overridden with `--local` at the terminal. If neither exist, an **error** should be raised.
+
+The final choice of taxon ID for each row will be provided in a new `db_taxonID` row.
+
+## Additional columns: sequence
+
+When a sequence is provided from a source, it is possible that:
+
+1. only the ITS1 region is provided (**continue**)
+2. not all the ITS1 region is provided (**error**)
+3. more than just the ITS1 region is provided (**warning**, trim sequence and continue)
+4. more than one ITS1 region is present (**error** or **warning**, split/trim sequence and continue)
+
+To accommodate (3) and (4), we should permit and parse Stockholm format `accession/mm-nn` identifiers that define both the accession and the region of the sequence we are interested in.
+
+We can also provide an HMM profile representative of the ITS1 region, and query each sequence to identify boundaries, to establish whether each individual sequence falls into class 1-4.
+
+If a sequence is in (4), then we can either raise an error and force the user to intervene by selecting the region (default behaviour), or permit breaking the sequence into multiple ITS1 sequences (`--allow_multiple_ITS` option). 
+
+In all cases, passing sequences will be placed in the `sequence` column.
+
