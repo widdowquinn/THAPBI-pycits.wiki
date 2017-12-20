@@ -23,7 +23,7 @@ Plans and guidelines for the project will be provided on this page
 
 ## A single version number for the complete classifier
 
-We are designing a single tool for classification that comprises a reference database and the software to assign species identities to sequenced reads, on the basis of that database. The classification task is dependent on (and is affected by changes to) both the database and the software, so versioning will be applied collectively to both the database and the software.
+We are designing a single tool for classification that comprises a reference database and the software to assign species identities to sequenced reads, on the basis of that database. The classification task is dependent on (and is affected by changes to) both the database and the software, so versioning will be applied collectively to both the database and the software: a single version number for the whole package.
 
 ## Semantic versioning
 
